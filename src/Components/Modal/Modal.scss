@@ -1,0 +1,129 @@
+.modal_backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(2px);
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+.base-modal {
+  background: black;
+  border-radius: 20px;
+  max-width: 530px;
+  width: 100%;
+
+  @media (max-width: 576px) {
+    max-width: 90%;
+  }
+
+  &.default {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 530px;
+    width: 100%;
+  }
+}
+
+.transaction-modal {
+  // background: radial-gradient(
+  //   ellipse at left top,
+  //   rgb(220 177 62 / 9%) 20%,
+  //   hsla(0, 0%, 0%, 1) 100%
+  // );
+  border-radius: 20px;
+  color: #fff;
+  text-align: center;
+  // border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 200ms linear;
+  // position: absolute;
+  // top: 50%;
+  // left: 50%;
+  // transform: translate(-50%, -50%);
+  // max-width: 530px;
+  width: 100%;
+  // &.PENDING {
+  //   border-color: orange;
+  // }
+  // &.ERROR {
+  //   border-color: tomato;
+  // }
+  // &.SUCCESS {
+  //   border-color: rgb(8, 225, 8);
+  // }
+
+  .transaction-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+
+    .close-icon {
+      cursor: pointer;
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  }
+
+  .transaction-modal-content {
+    padding: 30px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    .icon {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 20px;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      &.PENDING {
+        animation: rot 1s ease-in-out infinite;
+        border: 5px solid var(--primary);
+        border-top-color: transparent;
+        border-radius: 50%;
+        width: 80px;
+        height: 80px;
+        border: 7px solid gray;
+        border-top-color: transparent;
+
+        @keyframes rot {
+          100% {
+            transform: rotate(360deg);
+          }
+        }
+
+        svg {
+          display: none;
+        }
+      }
+
+      svg {
+        width: 80px;
+        height: 80px;
+      }
+    }
+
+    p {
+      font-size: 14px;
+      line-height: 1.2;
+    }
+  }
+}
